@@ -44,7 +44,8 @@ window.DS = {
       repo: "https://github.com/seiranabdullah/ai-creative-video-agency",
       links: [
         { label: "Boss Command Center", url: "https://seiranabdullah.github.io/ai-creative-video-agency/boss/" },
-        { label: "Demo video", url: "https://drive.google.com/file/d/12hdu2wrP6jrVFeOoyVLrXzogLME8DnLr/view?usp=sharing" }
+        { label: "Demo video", url: "https://drive.google.com/file/d/12hdu2wrP6jrVFeOoyVLrXzogLME8DnLr/view?usp=sharing" },
+        { label: "Presentation", url: "files/agency/AI_Agency_Final_Presentation.pdf" }
       ],
       color: "#e04a22"
     },
@@ -172,7 +173,11 @@ window.DS = {
       files: [
         { label: "Boss Command Center", url: "https://seiranabdullah.github.io/ai-creative-video-agency/boss/", hot: true },
         { label: "Google Sheet ledger", url: "https://docs.google.com/spreadsheets/d/1kQIthVf84eAV-QY9xxGR8ejcgewBRdvRsMU3WhxDb8o/edit?usp=sharing" },
-        { label: "GitHub", url: "https://github.com/seiranabdullah/ai-creative-video-agency" }
+        { label: "GitHub", url: "https://github.com/seiranabdullah/ai-creative-video-agency" },
+        { label: "Agency Proposal", url: "files/agency/Agency_Proposal.docx" },
+        { label: "Agency Plan", url: "files/agency/Agency_Plan.docx" },
+        { label: "Presentation (PDF)", url: "files/agency/AI_Agency_Final_Presentation.pdf" },
+        { label: "Presentation (PPTX)", url: "files/agency/AI_Agency_Final_Presentation.pptx" }
       ]
     },
     {

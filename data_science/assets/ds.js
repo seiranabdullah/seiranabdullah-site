@@ -194,7 +194,7 @@
       const acts = [];
       if (p.live) acts.push(`<a class="btn acc sm" href="${p.live}" ${p.live.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} data-cursor="live">Live demo ↗</a>`);
       if (p.repo) acts.push(`<a class="btn sm" href="${p.repo}" target="_blank" rel="noopener" data-cursor="code">GitHub ↗</a>`);
-      (p.links || []).forEach((l) => acts.push(`<a class="btn sm" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`));
+      (p.links || []).forEach((l) => acts.push(`<a class="btn sm" href="${l.url}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ' target="_blank"'}>${esc(l.label)} ↗</a>`));
       if (p.slides) acts.push(`<a class="btn sm" href="${p.slides}" download>Slides ↓</a>`);
       return `<article class="proj reveal" style="--pc:${p.color};transition-delay:${(i % 2) * 0.1}s">
         <span class="num">PRJ_0${i + 1}</span>
@@ -337,7 +337,7 @@
         if (f.cert) return `<a class="chip" href="#certifications" data-cert="${f.cert}">${esc(f.label)} ⧉</a>`;
         if (f.pending) return `<span class="chip pending" title="Will be added soon">${esc(f.label)} · soon</span>`;
         const ext = /^https?:/.test(f.url) ? ' target="_blank" rel="noopener"' : "";
-        const dl = /\.(pptx|ipynb|py)$/.test(f.url) ? " download" : "";
+        const dl = /\.(pptx|docx|ipynb|py)$/.test(f.url) ? " download" : "";
         return `<a class="chip${f.hot ? " hot" : ""}" href="${f.url}"${ext}${dl}>${esc(f.label)} ${ext ? "↗" : dl ? "↓" : "→"}</a>`;
       }).join("");
       return `<article class="task reveal">
