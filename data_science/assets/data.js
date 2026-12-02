@@ -44,7 +44,7 @@ window.DS = {
       repo: "https://github.com/seiranabdullah/ai-creative-video-agency",
       links: [
         { label: "Boss Command Center", url: "https://seiranabdullah.github.io/ai-creative-video-agency/boss/" },
-        { label: "Demo video", url: "https://drive.google.com/file/d/12hdu2wrP6jrVFeOoyVLrXzogLME8DnLr/view?usp=sharing" },
+        { label: "Demo video", url: "https://drive.google.com/file/d/1DjgPu_bC8nsdkA1nl7fXL6dlDJZbA6My/view?usp=sharing" },
         { label: "Presentation", url: "files/agency/AI_Agency_Final_Presentation.pdf" }
       ],
       color: "#e04a22"
@@ -172,6 +172,7 @@ window.DS = {
       text: "The hosted AI Agency with a Boss login: assign tasks to the Project Manager or any employee, live task board, reports with charts and export, chat with the Project Manager from real Google Sheet data, and daily status emails.",
       files: [
         { label: "Boss Command Center", url: "https://seiranabdullah.github.io/ai-creative-video-agency/boss/", hot: true },
+        { label: "Demo video", url: "https://drive.google.com/file/d/1DjgPu_bC8nsdkA1nl7fXL6dlDJZbA6My/view?usp=sharing" },
         { label: "Google Sheet ledger", url: "https://docs.google.com/spreadsheets/d/1kQIthVf84eAV-QY9xxGR8ejcgewBRdvRsMU3WhxDb8o/edit?usp=sharing" },
         { label: "GitHub", url: "https://github.com/seiranabdullah/ai-creative-video-agency" },
         { label: "Agency Proposal", url: "files/agency/Agency_Proposal.docx" },
