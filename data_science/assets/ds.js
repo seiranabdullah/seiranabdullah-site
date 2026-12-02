@@ -271,11 +271,20 @@
         : `<div class="empty"><b>PowerPoint</b><span class="mono">Preview works on the live site</span></div>`;
       act.innerHTML = `<a class="btn ink sm" href="${ppt}" download>Download PPTX ↓</a>`;
     } else if (tab === "video") {
-      const id = ytId(c.video);
-      v.innerHTML = id
-        ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Screen recording" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-        : `<div class="empty"><b>Screen recording</b><span class="mono">Video is being uploaded</span></div>`;
-      act.innerHTML = id ? `<a class="btn ink sm" href="${c.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : "";
+      const id = ytId(c.video), pl = D.person.certPlaylist, idx = parseInt(c.n, 10) - 1;
+      if (id) {
+        v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Screen recording" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        act.innerHTML = `<a class="btn ink sm" href="${c.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`;
+      } else if (pl) {
+        v.innerHTML = `<div id="ytp"></div>`;
+        const make = () => new YT.Player("ytp", { width: "100%", height: "100%", host: "https://www.youtube-nocookie.com", playerVars: { listType: "playlist", list: pl, index: idx, rel: 0 } });
+        if (window.YT && YT.Player) make();
+        else { (window.__ytq = window.__ytq || []).push(make); if (!window.__ytl) { window.__ytl = 1; window.onYouTubeIframeAPIReady = () => window.__ytq.forEach((f) => { try { f(); } catch (e) {} }); const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); } }
+        act.innerHTML = `<a class="btn ink sm" href="https://www.youtube.com/watch?list=${pl}&index=${idx + 1}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn sm" href="https://www.youtube.com/playlist?list=${pl}" target="_blank" rel="noopener">All 11 videos ↗</a>`;
+      } else {
+        v.innerHTML = `<div class="empty"><b>Screen recording</b><span class="mono">Video is being uploaded</span></div>`;
+        act.innerHTML = "";
+      }
     } else {
       v.innerHTML = `<div class="proofs"><p class="mono">Credly · badge issued to Seyran Gurbanov</p><img src="certificates/proof/${c.n}_credly.jpg" alt="Credly badge page" loading="lazy"><p class="mono">IBM SkillsBuild · learning plan 100% complete</p><img src="certificates/proof/${c.n}_ibm.jpg" alt="IBM SkillsBuild progress" loading="lazy"></div>`;
       act.innerHTML = `<a class="btn ink sm" href="https://www.credly.com/badges/${c.credly}" target="_blank" rel="noopener">Verify on Credly ↗</a><a class="btn sm" href="certificates/img/${c.n}.png" download>Badge image ↓</a>`;

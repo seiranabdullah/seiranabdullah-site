@@ -20,7 +20,8 @@ window.DS = {
     youtube: "https://www.youtube.com/@seiranabdullah",
     behance: "https://www.behance.net/seiranabdullah",
     instagram: "https://www.instagram.com/seiranabdullah",
-    introVideo: "" // YouTube link of the intro video
+    introVideo: "", // YouTube link of the intro video
+    certPlaylist: "PLJyl4nVlHzk8" // YouTube playlist with the 11 certificate videos (in order 01-11)
   },
 
   journey: [
