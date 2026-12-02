@@ -61,7 +61,7 @@
     prog.style.transform = `scaleX(${p})`;
     bar.classList.toggle("solid", scrollY > 30);
     const f = Math.round(p * 25 * 60 * 3); // 3 minutes "sequence"
-    tc.textContent = `00:${pad(Math.floor(f / 1500))}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`;
+    if (tc) tc.textContent = `00:${pad(Math.floor(f / 1500))}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`;
     let on = "";
     secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = s.id; });
     navA.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + on));
