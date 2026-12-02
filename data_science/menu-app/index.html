@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu-Driven App with PDF Export — Seyran Gurbanov</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ds.css">
+<script>try{if(localStorage.getItem("ds-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<style>
+  .app{padding:110px 0 60px}
+  .app-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start;margin-top:30px}
+  .term{background:#0e0e0e;color:#e9e4da;border-radius:22px;border:2px solid var(--ink);overflow:hidden;display:flex;flex-direction:column;height:min(72vh,720px)}
+  .term-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #2a2a2a;font-family:var(--mono);font-size:12px;color:#8a847a;letter-spacing:.1em}
+  .term-head i{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+  .term-head i:first-child{background:#e04a22}
+  .term-head .st{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .term-head .st b{width:8px;height:8px;border-radius:50%;background:#b59b3a}
+  .term-head .st.ready b{background:#1f9d55}
+  .out{flex:1;overflow:auto;padding:16px 18px;font-family:var(--mono);font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .out .p{color:#ff8a65}
+  .out .u{color:#fff;font-weight:700}
+  .out .sys{color:#8a847a}
+  .inrow{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #2a2a2a}
+  .inrow span{font-family:var(--mono);color:#e04a22;font-weight:700}
+  .inrow input{flex:1;background:#1a1a1a;border:1.5px solid #333;border-radius:10px;color:#fff;font-family:var(--mono);font-size:15px;padding:10px 12px}
+  .inrow input:focus{outline:0;border-color:#e04a22}
+  .inrow button{background:#e04a22;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-family:var(--mono);font-weight:700;letter-spacing:.1em;cursor:pointer}
+  .inrow button:disabled,.inrow input:disabled{opacity:.4}
+  .side{display:flex;flex-direction:column;gap:14px}
+  .box{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px}
+  .box h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+  .box ol{padding-left:20px;font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+  .qk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+  .qk button{border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:7px 0;font-family:var(--mono);font-weight:700;cursor:pointer;font-size:13px}
+  .qk button:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  .back{display:inline-flex;margin-bottom:18px}
+  @media (max-width:900px){.app-grid{grid-template-columns:1fr}.term{height:70vh}}
+</style>
+</head>
+<body class="loaded">
+<div class="cursor" id="cursor"></div>
+<header class="bar solid">
+  <a href="../" class="logo" aria-label="Back to the portfolio"><span class="ds">← DATA SCIENCE</span></a>
+  <div class="tc mono" style="margin-left:auto"><span class="rec"></span><span>TASK 2 · LIVE PYTHON</span></div>
+</header>
+
+<main class="app">
+  <div class="wrap">
+    <div class="kicker mono"><b>Task 2</b><span>Programming assignment</span></div>
+    <h1 class="h2">Menu app <span class="out">+ PDF</span></h1>
+    <p class="lead" style="margin-top:16px;max-width:760px">Real Python running in your browser (Pyodide). Pick a task from 1 to 23, enter the inputs, see the result, and answer <b>yes</b> to save Task Name, Inputs and Result to a PDF. Choose <b>24</b> to exit.</p>
+
+    <div class="app-grid">
+      <div class="term" aria-label="Python terminal">
+        <div class="term-head"><i></i><i></i><i></i><span>python3 menu_app.py</span><span class="st" id="st"><b></b><span id="stText">Loading Python…</span></span></div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <form class="inrow" id="inForm" autocomplete="off">
+          <span>›</span>
+          <input id="inp" placeholder="Type here and press Enter" disabled aria-label="Program input">
+          <button id="send" disabled>Enter</button>
+        </form>
+      </div>
+      <aside class="side">
+        <div class="box">
+          <h3>Quick pick</h3>
+          <p style="font-size:14px;color:var(--mute)">Click a number when the menu asks for a task.</p>
+          <div class="qk" id="qk"></div>
+        </div>
+        <div class="box">
+          <h3>How it works</h3>
+          <ol>
+            <li>The menu shows tasks 1–23 and 24. Exit.</li>
+            <li>The program asks for the inputs it needs.</li>
+            <li>You see the result.</li>
+            <li>“yes” saves it to <b>menu_app_results.pdf</b>.</li>
+            <li>Back to the menu until you choose Exit.</li>
+          </ol>
+        </div>
+        <div class="box" style="display:flex;flex-direction:column;gap:10px">
+          <h3>Files</h3>
+          <a class="btn ink sm" href="menu_app.py" download>Download menu_app.py ↓</a>
+          <a class="btn sm" href="https://colab.research.google.com/github/seiranabdullah/seiranabdullah-site/blob/main/data_science/menu-app/menu_app.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+          <button class="btn sm" id="restart" type="button">Restart program ↻</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+(() => {
+  const out = document.getElementById("out"), inp = document.getElementById("inp"), send = document.getElementById("send");
+  const st = document.getElementById("st"), stText = document.getElementById("stText");
+  let pending = null, code = "", py = null, running = false;
+
+  function write(text, cls) {
+    const s = document.createElement("span");
+    if (cls) s.className = cls;
+    s.textContent = text;
+    out.appendChild(s);
+    out.scrollTop = out.scrollHeight;
+  }
+  window.askInput = (prompt) => new Promise((res) => {
+    write(prompt, "p");
+    pending = res;
+    inp.disabled = false; send.disabled = false; inp.focus();
+  });
+  document.getElementById("inForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!pending) return;
+    const v = inp.value;
+    write(v + "\n", "u");
+    inp.value = "";
+    const r = pending; pending = null;
+    inp.disabled = true; send.disabled = true;
+    r(v);
+  });
+
+  // build the PDF with jsPDF from the saved results (called by Python)
+  window.savePdf = (json) => {
+    const recs = JSON.parse(json);
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    let y = 56;
+    const line = (t, font = "helvetica", style = "normal", size = 10, gap = 4) => {
+      doc.setFont(font, style); doc.setFontSize(size);
+      doc.splitTextToSize(String(t), W - 100).forEach((p) => {
+        if (y > H - 50) { doc.addPage(); y = 56; }
+        doc.text(p, 50, y); y += size + gap;
+      });
+    };
+    doc.setFillColor(224, 74, 34); doc.rect(0, 0, W, 8, "F");
+    line("Menu-Driven App - Saved Results", "helvetica", "bold", 18, 8);
+    line("Seyran Gurbanov - Programming for Data Science", "helvetica", "normal", 10, 14);
+    recs.forEach((r) => {
+      y += 8;
+      line(`Task ${r.no}: ${r.name}`, "helvetica", "bold", 12, 6);
+      Object.entries(r.inputs).forEach(([k, v]) => line(`Input - ${k}: ${v}`));
+      r.result.split("\n").forEach((row) => line(row, "courier", "normal", 10, 3));
+      line(r.time, "helvetica", "italic", 8);
+    });
+    doc.save("menu_app_results.pdf");
+  };
+
+  async function run() {
+    running = true;
+    out.innerHTML = "";
+    write("$ python3 menu_app.py\n", "sys");
+    try {
+      await py.runPythonAsync(code + "\nawait main()\n");
+    } catch (e) {
+      write("\n" + e.message + "\n", "p");
+    }
+    running = false;
+    write("\n[Program finished. Press “Restart program” to run again.]\n", "sys");
+  }
+
+  // quick pick buttons
+  const qk = document.getElementById("qk");
+  for (let i = 1; i <= 24; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = i === 24 ? "Exit" : i;
+    if (i === 24) b.style.gridColumn = "span 1";
+    b.addEventListener("click", () => { if (!pending) return; inp.value = String(i); document.getElementById("inForm").requestSubmit(); });
+    qk.appendChild(b);
+  }
+  document.getElementById("restart").addEventListener("click", () => {
+    if (!py) return;
+    location.reload();
+  });
+
+  (async () => {
+    try {
+      const [src, pyo] = await Promise.all([fetch("menu_app.py").then((r) => r.text()), loadPyodide()]);
+      code = src; py = pyo;
+      py.setStdout({ batched: (s) => write(s + "\n") });
+      py.setStderr({ batched: (s) => write(s + "\n", "p") });
+      st.classList.add("ready"); stText.textContent = "Python ready";
+      run();
+    } catch (e) {
+      stText.textContent = "Could not load Python";
+      write("Python could not load. Check the internet connection and reload the page.\n" + e, "p");
+    }
+  })();
+
+  // cursor
+  const cur = document.getElementById("cursor");
+  if (matchMedia("(pointer:fine)").matches) {
+    let x = -50, y = -50, cx = x, cy = y;
+    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; });
+    (function loop() { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(loop); })();
+    document.addEventListener("mouseover", (e) => { cur.className = "cursor" + (e.target.closest("a,button,input") ? " big" : ""); });
+  }
+})();
+</script>
+</body>
+</html>
