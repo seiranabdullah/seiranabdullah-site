@@ -274,7 +274,7 @@
       const id = ytId(c.video), pl = D.person.certPlaylist, idx = parseInt(c.n, 10) - 1;
       if (id) {
         v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Screen recording" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-        act.innerHTML = `<a class="btn ink sm" href="${c.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`;
+        act.innerHTML = `<a class="btn ink sm" href="${c.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` + (pl ? `<a class="btn sm" href="https://www.youtube.com/playlist?list=${pl}" target="_blank" rel="noopener">All 11 videos ↗</a>` : "");
       } else if (pl) {
         v.innerHTML = `<div id="ytp"></div>`;
         const make = () => new YT.Player("ytp", { width: "100%", height: "100%", host: "https://www.youtube-nocookie.com", playerVars: { listType: "playlist", list: pl, index: idx, rel: 0 } });

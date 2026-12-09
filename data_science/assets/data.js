@@ -21,7 +21,7 @@ window.DS = {
     behance: "https://www.behance.net/seiranabdullah",
     instagram: "https://www.instagram.com/seiranabdullah",
     introVideo: "", // YouTube link of the intro video
-    certPlaylist: "PLJyl4nVlHzk8" // YouTube playlist with the 11 certificate videos (in order 01-11)
+    certPlaylist: "PLJyl4nVlHzk8" // YouTube playlist with the 11 certificate videos (each cert also has its own video link)
   },
 
   journey: [
@@ -226,7 +226,7 @@ window.DS = {
    "Prompting techniques",
    "IBM AI Risk Atlas"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=VoFEZ4aNi-I"
  },
  {
   "n": "02",
@@ -248,7 +248,7 @@ window.DS = {
    "IBM watsonx",
    "IBM Granite"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=RYo1Ezgj_DE"
  },
  {
   "n": "03",
@@ -268,7 +268,7 @@ window.DS = {
    "Text generation",
    "RAG implementation techniques"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=gB4cGnAAlnQ"
  },
  {
   "n": "04",
@@ -290,7 +290,7 @@ window.DS = {
    "IBM watsonx",
    "Knowledge management systems"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=cvTNq83lKaY"
  },
  {
   "n": "05",
@@ -314,7 +314,7 @@ window.DS = {
    "Computer vision basics",
    "AI prompt writing"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=UxLJqgWOC-o"
  },
  {
   "n": "06",
@@ -335,7 +335,7 @@ window.DS = {
    "Pattern recognition",
    "Generative AI use"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=ID4TJYNuQFE"
  },
  {
   "n": "07",
@@ -355,7 +355,7 @@ window.DS = {
    "Prompt variables",
    "Generative AI"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=NRZP4dq_7Wc"
  },
  {
   "n": "08",
@@ -379,7 +379,7 @@ window.DS = {
    "Threat identification",
    "Quantum computing basics"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=H0jZES0KTyI"
  },
  {
   "n": "09",
@@ -401,7 +401,7 @@ window.DS = {
    "Data classification",
    "Sentiment analysis"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=SCGFL7p3f9A"
  },
  {
   "n": "10",
@@ -425,7 +425,7 @@ window.DS = {
    "Generative AI image creation",
    "Agentic AI"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=DmgkMo_DPRs"
  },
  {
   "n": "11",
@@ -450,7 +450,7 @@ window.DS = {
    "Computer vision",
    "IBM Watson Studio"
   ],
-  "video": ""
+  "video": "https://www.youtube.com/watch?v=6vAcoAsiYjA"
  }
 ]
 };
